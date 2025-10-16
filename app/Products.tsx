@@ -6,6 +6,17 @@ import { ProductsTypes } from "./page";
 import { memo, useContext, useEffect, useState } from "react";
 import { UC } from "./context";
 
+
+const formatJPY = (n:number|string) => {
+  const num = typeof n === "string" ? parseFloat(n) : n;
+  if (isNaN(Number(num))) return "¥0";
+  try {
+    return new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" }).format(Number(num));
+  } catch {
+    return `¥${Number(num).toLocaleString("ja-JP")}`;
+  }
+};
+
 interface ProductsProps {
   products: ProductsTypes;
   gap?: string;
@@ -68,9 +79,9 @@ const Products = ({ products, gap }: ProductsProps) => {
           <p> {products.name} </p>
           <div className=" flex gap-3">
             <span className=" text-sm text-lightGray line-through ">
-              ${products.oldPrice}
+            {formatJPY(products.oldPrice)}
             </span>
-            <b className=" text-zinc-900 "> ${products.price} </b>
+            <b className=" text-zinc-900 ">{formatJPY(products.price)} </b>
           </div>
         </nav>
 

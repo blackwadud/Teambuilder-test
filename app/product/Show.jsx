@@ -6,6 +6,17 @@ import { urlFor } from "../../lib/client";
 import { UC } from "../context";
 import { Minus, Plus, Star } from "../../comps/Svg";
 
+const formatJPY = (n) => {
+  const num = typeof n === "string" ? parseFloat(n) : n;
+  if (isNaN(Number(num))) return "¥0";
+  try {
+    return new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" })
+      .format(Number(num));
+  } catch {
+    return `¥${Number(num).toLocaleString("ja-JP")}`;
+  }
+};
+
 const Show = ({ product, products }) => {
   console.log("show");
   const { incQty, decQty, qty, onAdd } = useContext(UC);
@@ -101,7 +112,7 @@ const Show = ({ product, products }) => {
               <div className=" text-secondary font-medium ">DETAILS:</div>
               <p className="w-2/3 text-lightGray"> {product.details}</p>
 
-              <div className=" my-4 text-2xl font-bold"> ${product.price} </div>
+              <div className=" my-4 text-2xl font-bold">  {formatJPY(product.price)} </div>
 
               {/* ==== QUANTITY SHOW  */}
               <div className="flex">
@@ -144,12 +155,14 @@ const Show = ({ product, products }) => {
                 Add to Cart
               </button>
 
-              <div
-                className=" text-center hover:scale-105 transition shadow-md cursor-pointer
-                 bg-primary text-xl px-8 py-2  text-highLight ring-1 ring-primary"
-              >
-                Buy Now
-              </div>
+              <button
+              type="button"
+              aria-label="Buy now"
+              className="ml-4 px-8 py-2 rounded-md text-xl font-semibold
+              bg-primary text-white ring-1 ring-primary
+              hover:opacity-90 transition shadow-md">
+              Buy now
+              </button>
             </div>
           </section>
         </div>
